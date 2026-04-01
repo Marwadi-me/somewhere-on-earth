@@ -1,0 +1,65 @@
+body {
+  font-family: sans-serif;
+  background-color: #f0f0f0;
+  color: #333;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.app-container {
+  width: 90%;
+  max-width: 400px;
+}
+
+.box {
+  background: white;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.text-center { text-align: center; }
+.hidden { display: none !important; }
+
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 15px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.avatar {
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.details-list {
+  margin-top: 20px;
+  line-height: 2;
+  font-size: 16px;
+  text-align: left;
+}
+
+.status-msg {
+  font-size: 14px;
+  color: #666;
+  margin-top: 15px;
+}
+
+.error-text {
+  color: red;
+}

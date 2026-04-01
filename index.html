@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Somewhere on Earth 🌍</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Welcome Box -->
+    <div id="welcome-box" class="box text-center">
+      <h2>Do you want to meet a new person?</h2>
+      <p>Discover a random person from somewhere on Earth.</p>
+      <button id="meet-btn" class="btn primary-btn">Meet Someone New</button>
+    </div>
+
+    <!-- Loading & Error states -->
+    <p id="loading-msg" class="hidden text-center status-msg">Looking up the globe...</p>
+    <p id="error-msg" class="hidden text-center status-msg error-text">Failed to fetch data. Please try again.</p>
+
+    <!-- Details Box (Hidden initially) -->
+    <div id="details-box" class="box hidden">
+      
+      <div class="profile-header text-center">
+        <img id="person-img" src="" alt="Profile Photo" class="avatar">
+        <h2 id="person-name">Name</h2>
+        <p class="location" id="person-location">City, Country</p>
+      </div>
+      
+      <div class="details-list">
+        <div class="detail-item">
+          <strong>Weather:</strong> <span id="weather-val">--</span>
+        </div>
+
+        <div class="detail-item">
+          <strong>Hello in their language:</strong> <span id="hello-val">--</span>
+        </div>
+        <div class="detail-item">
+          <strong>Local Radio:</strong> <span id="radio-val">--</span>
+        </div>
+      </div>
+      
+      <div class="action-bar text-center">
+        <button id="meet-again-btn" class="btn secondary-btn">Meet Another Person</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
