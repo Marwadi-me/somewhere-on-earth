@@ -22,7 +22,6 @@ body {
 }
 
 .text-center { text-align: center; }
-.hidden { display: none !important; }
 
 button {
   background-color: #007bff;
