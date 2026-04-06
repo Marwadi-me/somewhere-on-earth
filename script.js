@@ -22,6 +22,7 @@ async function fetchPerson() {
   
   try {
     let personResponse = await fetch('https://randomuser.me/api/');
+    if (!personResponse.ok) throw new Error("RandomUser API failed");
     let personData = await personResponse.json();
     let person = personData.results[0];
     
@@ -29,14 +30,15 @@ async function fetchPerson() {
     let lon = person.location.coordinates.longitude;
     let countryCode = person.nat; 
     
-    let countryResponse = await fetch('https://restcountries.com/v3.1/alpha/' + countryCode);
-    let countryData = await countryResponse.json();
-    let country = countryData[0];
+    let countryResponse = await fetch('https://restcountries.com/v2/alpha/' + countryCode);
+    if (!countryResponse.ok) throw new Error("Country API failed");
+    let country = await countryResponse.json();
     
-    let languageCode = 'en'; 
-    if (country.languages) {
-      let keys = Object.keys(country.languages);
-      languageCode = keys[0];
+    let languageCode = 'en';
+    let languageName = 'English';
+    if (country.languages && country.languages.length > 0) {
+      languageCode = country.languages[0].iso639_1 || 'en';
+      languageName = country.languages[0].name || 'English';
     }
     
     let weatherResponse = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current_weather=true');
@@ -44,7 +46,10 @@ async function fetchPerson() {
     
     let translationResponse = await fetch('https://api.mymemory.translated.net/get?q=Hello&langpair=en|' + languageCode);
     let translationData = await translationResponse.json();
-    let helloText = translationData.responseData.translatedText;
+    let helloText = "Hello";
+    if (translationData.responseData && translationData.responseData.translatedText) {
+       helloText = translationData.responseData.translatedText;
+    }
     
     let radioResponse = await fetch('https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/' + countryCode + '?limit=1&order=clickcount&reverse=true');
     let radioData = await radioResponse.json();
@@ -53,13 +58,18 @@ async function fetchPerson() {
     document.getElementById('person-name').textContent = person.name.first + ' ' + person.name.last;
     document.getElementById('person-location').textContent = person.location.city + ', ' + person.location.country;
     
-    let temp = Math.round(weatherData.current_weather.temperature);
-    let condition = getWeatherDesc(weatherData.current_weather.weathercode);
-    document.getElementById('weather-val').textContent = temp + '°C, ' + condition;
+    if (weatherData.current_weather) {
+      let temp = Math.round(weatherData.current_weather.temperature);
+      let condition = getWeatherDesc(weatherData.current_weather.weathercode);
+      document.getElementById('weather-val').textContent = temp + '°C, ' + condition;
+    } else {
+      document.getElementById('weather-val').textContent = "Unknown";
+    }
     
+    document.getElementById('hello-label').textContent = "Hello in " + languageName + ":";
     document.getElementById('hello-val').textContent = helloText;
     
-    if (radioData.length > 0) {
+    if (radioData && radioData.length > 0) {
       document.getElementById('radio-val').innerHTML = '<a href="' + radioData[0].url_resolved + '" target="_blank">Listen live</a>';
     } else {
       document.getElementById('radio-val').textContent = "No station found";
@@ -69,6 +79,7 @@ async function fetchPerson() {
     detailsBox.style.display = 'block';
     
   } catch (error) {
+    console.log("Something went wrong:", error);
     loadingMsg.style.display = 'none';
     errorMsg.style.display = 'block';
     welcomeBox.style.display = 'block';
