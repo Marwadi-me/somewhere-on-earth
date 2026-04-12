@@ -2,23 +2,20 @@
 
 ## What is this?
 
-A web app that lets you "meet" a random person from anywhere in the world. Every time you click a button, you get a real person — their name, photo, country, the live weather where they are, a radio station from their country, and even how to say hello in their language. You can save the people you find interesting, write them a little note (saved only in your browser), and see how far away they are from you.
+A web app that lets you "meet" a random person from anywhere in the world. Every time you click a button, you get a real person — their name, photo, location, the live weather where they are, and a radio station from their country.
 
 The idea is simple — there are 8 billion people out there living completely different lives. This app gives you a tiny window into someone else's world.
 
 ## Technologies Used
-
 - HTML
 - CSS
 - JavaScript (Vanilla — no frameworks or libraries)
 
 ## APIs Used
 
-- **RandomUser API** (randomuser.me) — Gives a random person with their name, photo, age, and location coordinates.
-- **REST Countries API** (restcountries.com) — Provides country details like flag, language, currency, and population.
+- **RandomUser API** (randomuser.me) — Gives a random person with their name, photo, and location coordinates.
 - **Open-Meteo API** (open-meteo.com) — Returns real-time weather data for any location using latitude and longitude.
 - **Radio Browser API** (radio-browser.info) — Finds live radio station streams from any country.
-- **MyMemory Translation API** (mymemory.translated.net) — Translates short phrases like "Hello" into different languages.
 
 All APIs are free and don't require any API key or sign-up.
 
@@ -26,15 +23,9 @@ All APIs are free and don't require any API key or sign-up.
 
 - Meet a random person from anywhere on Earth
 - See live weather at their location
-- Play a radio station from their country
-- Learn to say hello in their language
-- Search by name or country
-- Filter by continent
-- Sort by distance, name, or timezone
-- Save favourite profiles (stored in browser)
-- Write a message to them (saved locally, never sent)
+- Listen to a radio station from their country
+- Search by country name
 - Dark mode / Light mode toggle
-- Day/Night card theme based on their local time
 
 ## How to Run
 

@@ -9,44 +9,41 @@
 <body>
 
   <div class="app-container">
-    
+
+    <div class="top-bar">
+      <h1>Somewhere on Earth 🌍</h1>
+      <button id="theme-toggle">🌙</button>
+    </div>
+
     <div id="welcome-box" class="box text-center">
-      <h2>Do you want to meet a new person?</h2>
       <p>Discover a random person from somewhere on Earth.</p>
-      <button id="meet-btn" class="btn primary-btn">Meet Someone New</button>
+      <button id="meet-btn" class="btn">Meet Someone New</button>
+      <div class="separator">or search by country</div>
+      <input type="text" id="country-input" placeholder="Type a country name..." />
+      <button id="search-btn" class="btn">Search</button>
+      <p id="search-msg" style="display:none;"></p>
     </div>
 
-    <p id="loading-msg" class="text-center status-msg" style="display: none;">Looking up the globe...</p>
-    <p id="error-msg" class="text-center status-msg error-text" style="display: none;">Failed to fetch data. Please try again.</p>
+    <p id="loading-msg" class="text-center" style="display:none;">Looking up the globe...</p>
+    <p id="error-msg" class="text-center error-text" style="display:none;">Failed to fetch data. Try again.</p>
 
-    <div id="details-box" class="box" style="display: none;">
-      
-      <div class="profile-header text-center">
-        <img id="person-img" src="" alt="Profile Photo" class="avatar">
-        <h2 id="person-name">Name</h2>
-        <p class="location" id="person-location">City, Country</p>
+    <div id="details-box" class="box" style="display:none;">
+      <div class="text-center">
+        <img id="person-img" src="" alt="Photo" class="avatar" />
+        <h2 id="person-name"></h2>
+        <p id="person-location"></p>
       </div>
-      
       <div class="details-list">
-        <div class="detail-item">
-          <strong>Weather:</strong> <span id="weather-val">--</span>
-        </div>
-
-        <div class="detail-item">
-          <strong id="hello-label">Hello in their language:</strong> <span id="hello-val">--</span>
-        </div>
-        <div class="detail-item">
-          <strong>Local Radio:</strong> <span id="radio-val">--</span>
-        </div>
+        <p><strong>Weather:</strong> <span id="weather-val">--</span></p>
+        <p><strong>Radio:</strong> <span id="radio-val">--</span></p>
       </div>
-      
-      <div class="action-bar text-center">
-        <button id="meet-again-btn" class="btn secondary-btn">Meet Another Person</button>
+      <div class="text-center">
+        <button id="meet-again-btn" class="btn">Meet Another Person</button>
       </div>
-
     </div>
-  </div>
 
+  </div>
+  
   <script src="script.js"></script>
 </body>
 </html>
